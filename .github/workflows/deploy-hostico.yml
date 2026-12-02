@@ -1,0 +1,62 @@
+name: Deploy nian.ro on Hostico
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  hostico-deploy:
+    name: Build React & Deploy to Hostico
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build React & Move to Server
+        run: |
+          cd client
+          npm ci
+          npm run build
+          cd ..
+          rm -rf server/public
+          mkdir -p server/public
+          cp -r client/dist/* server/public/
+
+      - name: Sync SERVER files via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: nian.ro/
+          local-dir: ./server/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .gitignore
+            .env
+            .htaccess
+            .cpanel.yml
+            **/.DS_Store
+
+      - name: Trigger Passenger Restart
+        run: |
+          mkdir -p tmp
+          date > tmp/restart.txt
+
+      - name: Upload Restart Trigger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: nian.ro/tmp/
+          local-dir: ./tmp/
