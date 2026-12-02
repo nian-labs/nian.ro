@@ -5,6 +5,7 @@ import NotFound from './components/NotFound';
 import ServerError from './components/ServerError';
 import ArticlesIndex from './components/ArticlesIndex';
 import ArticleView from './components/ArticleView';
+import ArchitectureView from './components/ArchitectureView';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/articles" element={<ArticlesIndex />} />
         <Route path="/articles/:slug" element={<ArticleView />} />
+        <Route path="/architecture/:slug" element={<ArchitectureView />} />
         <Route path="/500" element={<ServerError />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

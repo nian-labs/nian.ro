@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Portfolio = () => {
@@ -89,10 +90,55 @@ const Portfolio = () => {
       bgGradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
       borderColor: '#1e293b'
     },
-    { id: 3, category: 'youtube', title: 'Video Portfolio', type: 'YouTube Channel', link: 'https://www.youtube.com/@andreinicolae8305/videos', isGlass: true, icon: 'fa-brands fa-youtube', glow: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.3)' },
-    { id: 4, category: 'cloud', title: 'Infrastructure', type: 'AWS & Kubernetes', link: '#', isGlass: true, icon: 'fa-solid fa-cloud', glow: 'rgba(14, 165, 233, 0.15)', borderColor: 'rgba(14, 165, 233, 0.3)' },
-    { id: 5, category: 'ai', title: 'AI Automation', type: 'Integration', link: '#', isGlass: true, icon: 'fa-solid fa-microchip', glow: 'rgba(139, 92, 246, 0.15)', borderColor: 'rgba(139, 92, 246, 0.3)' },
-    { id: 6, category: 'devops', title: 'DevOps Pipelines', type: 'CI/CD Workflow', link: '#', isGlass: true, icon: 'fa-solid fa-infinity', glow: 'rgba(16, 185, 129, 0.15)', borderColor: 'rgba(16, 185, 129, 0.3)' },
+    { id: 3, category: 'youtube', title: 'Video Portfolio', type: 'YouTube Channel', link: 'https://www.youtube.com/@andreinicolae8305/videos', isGlass: true, icon: 'fa-brands fa-youtube', accentColor: '#ef4444', glow: 'rgba(239, 68, 68, 0.15)', borderColor: 'rgba(239, 68, 68, 0.3)' },
+    {
+      id: 4,
+      category: 'infra',
+      title: 'Infrastructure',
+      type: 'Self-Hosted Linux & K3s',
+      summary: 'Multi-node k3d cluster, Docker Compose platform services, zero-trust mesh & full observability.',
+      route: '/architecture/infrastructure',
+      isGlass: true,
+      icon: 'fa-solid fa-server',
+      accentColor: '#0ea5e9',
+      glow: 'rgba(14, 165, 233, 0.18)',
+      borderColor: 'rgba(14, 165, 233, 0.3)'
+    },
+    {
+      id: 5,
+      category: 'ai',
+      title: 'AI Automation',
+      type: 'Antigravity SSH & n8n',
+      summary: 'Agentic SSH operations with Antigravity paired with self-hosted n8n & local LLM pipelines.',
+      route: '/architecture/ai-automation',
+      isGlass: true,
+      icon: 'fa-solid fa-microchip',
+      accentColor: '#8b5cf6',
+      glow: 'rgba(139, 92, 246, 0.18)',
+      borderColor: 'rgba(139, 92, 246, 0.3)'
+    },
+    {
+      id: 6,
+      category: 'devops',
+      title: 'DevOps Pipelines',
+      type: 'GitOps & App Scaffolding',
+      summary: 'Org-wide GitHub Actions runner and one-command K8s onboarding for zero-downtime rollouts.',
+      route: '/architecture/devops-pipelines',
+      isGlass: true,
+      icon: 'fa-solid fa-infinity',
+      accentColor: '#10b981',
+      glow: 'rgba(16, 185, 129, 0.18)',
+      borderColor: 'rgba(16, 185, 129, 0.3)'
+    },
+  ];
+
+  const filterOptions = [
+    { key: 'all', label: 'All' },
+    { key: 'web', label: 'Web' },
+    { key: 'youtube', label: 'YouTube' },
+    { key: 'infra', label: 'Infra' },
+    { key: 'ai', label: 'AI' },
+    { key: 'devops', label: 'DevOps' },
   ];
 
   const handleFilterChange = (category) => {
@@ -117,13 +163,13 @@ const Portfolio = () => {
         </motion.div>
 
         <div className="portfolio-filter">
-          {['all', 'web', 'youtube', 'cloud', 'ai', 'devops'].map((cat) => (
+          {filterOptions.map(({ key, label }) => (
             <button
-              key={cat}
-              className={`filter-btn ${filter === cat ? 'active' : ''}`}
-              onClick={() => handleFilterChange(cat)}
+              key={key}
+              className={`filter-btn ${filter === key ? 'active' : ''}`}
+              onClick={() => handleFilterChange(key)}
             >
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
+              {label}
             </button>
           ))}
         </div>
@@ -134,9 +180,14 @@ const Portfolio = () => {
         >
           <AnimatePresence mode="popLayout">
             {projects.map((project) => {
-              const isComingSoon = [4, 5, 6].includes(project.id);
-              const isClickable = (project.isSpecial || project.id === 3) && !isComingSoon;
-              const Wrapper = isClickable ? 'a' : 'div';
+              const isRoute = Boolean(project.route);
+              const Wrapper = isRoute ? Link : 'a';
+              const wrapperProps = isRoute
+                ? { to: project.route }
+                : { href: project.link, target: '_blank', rel: 'noopener noreferrer' };
+              const buttonTextColor = project.isTask
+                ? '#2563eb'
+                : (project.accentColor || '#1d4ed8');
 
               // Only render items that match the filter.
               if (filter !== 'all' && filter !== project.category) return null;
@@ -153,12 +204,11 @@ const Portfolio = () => {
                 >
                   {project.isSpecial || project.isGlass ? (
                     <Wrapper
-                      href={isClickable ? project.link : undefined}
-                      target={isClickable ? "_blank" : undefined}
-                      rel={isClickable ? "noopener noreferrer" : undefined}
+                      {...wrapperProps}
                       className="item-inner glass-panel"
                       style={{
                         minHeight: '420px',
+                        height: '100%',
                         color: 'white',
                         display: 'flex',
                         flexDirection: 'column',
@@ -168,7 +218,7 @@ const Portfolio = () => {
                         position: 'relative',
                         overflow: 'hidden',
                         textDecoration: 'none',
-                        cursor: isClickable ? 'pointer' : 'default',
+                        cursor: 'pointer',
                       }}
                     >
                       {project.isGlass && (
@@ -182,15 +232,6 @@ const Portfolio = () => {
                           filter: 'blur(40px)',
                           zIndex: 1,
                           pointerEvents: 'none'
-                        }} />
-                      )}
-                      {/* Dark Overlay for Coming Soon */}
-                      {isComingSoon && (
-                        <div style={{
-                          position: 'absolute',
-                          top: 0, left: 0, right: 0, bottom: 0,
-                          backgroundColor: 'rgba(0,0,0,0.20)',
-                          zIndex: 1
                         }} />
                       )}
 
@@ -207,7 +248,7 @@ const Portfolio = () => {
                       )}
 
                       {/* Top Content Group */}
-                      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 2 }}>
+                      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 2, marginBottom: '1.75rem' }}>
                         {project.isGlass && (
                           <>
                             <i className={project.icon} style={{
@@ -228,11 +269,23 @@ const Portfolio = () => {
                             </h3>
                             <p style={{
                               fontSize: '1rem',
-                              color: 'rgba(255,255,255,0.7)',
-                              maxWidth: '220px'
+                              color: 'rgba(255,255,255,0.78)',
+                              maxWidth: '240px',
+                              fontWeight: '500'
                             }}>
                               {project.type}
                             </p>
+                            {project.summary && (
+                              <p style={{
+                                fontSize: '0.9rem',
+                                color: 'rgba(255,255,255,0.62)',
+                                maxWidth: '260px',
+                                lineHeight: '1.45',
+                                marginTop: '0.75rem'
+                              }}>
+                                {project.summary}
+                              </p>
+                            )}
                           </>
                         )}
 
@@ -291,13 +344,13 @@ const Portfolio = () => {
                       <div
                         style={{
                           marginTop: 'auto',
-                          backgroundColor: isComingSoon ? '#666' : '#fff',
-                          color: isComingSoon ? '#fff' : (project.isTask ? '#2563eb' : (project.id === 3 ? '#ef4444' : (project.id === 4 ? '#0ea5e9' : (project.id === 5 ? '#8b5cf6' : (project.id === 6 ? '#10b981' : '#1d4ed8'))))),
+                          backgroundColor: '#fff',
+                          color: buttonTextColor,
                           border: 'none',
                           fontWeight: '700',
                           padding: '14px 35px',
                           borderRadius: '50px',
-                          cursor: isClickable ? 'pointer' : 'default',
+                          cursor: 'pointer',
                           textDecoration: 'none',
                           transition: 'all 0.3s ease',
                           fontSize: '1rem',
@@ -305,22 +358,17 @@ const Portfolio = () => {
                           boxShadow: '0 10px 20px rgba(0,0,0,0.2)',
                           position: 'relative',
                           zIndex: 2,
-                          opacity: isComingSoon ? 0.9 : 1
                         }}
                         onMouseOver={(e) => {
-                          if (isClickable) {
-                            e.currentTarget.style.transform = 'translateY(-3px)';
-                            e.currentTarget.style.boxShadow = '0 15px 25px rgba(0,0,0,0.3)';
-                          }
+                          e.currentTarget.style.transform = 'translateY(-3px)';
+                          e.currentTarget.style.boxShadow = '0 15px 25px rgba(0,0,0,0.3)';
                         }}
                         onMouseOut={(e) => {
-                          if (isClickable) {
-                            e.currentTarget.style.transform = 'translateY(0)';
-                            e.currentTarget.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
-                          }
+                          e.currentTarget.style.transform = 'translateY(0)';
+                          e.currentTarget.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
                         }}
                       >
-                        {isComingSoon ? 'Coming soon' : 'Discover more'}
+                        Discover more
                       </div>
                     </Wrapper>
                   ) : (

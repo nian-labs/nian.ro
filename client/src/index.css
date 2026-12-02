@@ -642,14 +642,15 @@ footer {
 
 .portfolio-item {
     margin-bottom: 0;
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
     position: relative;
     cursor: pointer;
     transition: all 0.5s ease;
-    background-color: var(--dizme-dark);
-    box-shadow: var(--neu-shadow-outer);
-    border: 1px solid rgba(255, 255, 255, 0.02);
+    display: flex;
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
 }
 
 .portfolio-item.hide {
@@ -677,6 +678,7 @@ footer {
     overflow: hidden;
     border-radius: 12px;
     width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -2520,5 +2522,427 @@ textarea::placeholder {
     .carousel-controls {
         display: none;
         /* Hide manual controls on mobile, rely on swipe */
+    }
+}
+
+/* =========================================
+   ARCHITECTURE DEEP-DIVE PAGES
+   ========================================= */
+.arch-page {
+    padding-top: 115px;
+    padding-bottom: 90px;
+}
+
+.arch-container {
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.arch-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.arch-back-link {
+    margin-bottom: 0;
+}
+
+.arch-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.arch-switch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(20, 20, 24, 0.65);
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.arch-switch-btn:hover {
+    color: var(--text-white);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.arch-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.arch-hero-glow {
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 360px;
+    height: 360px;
+    filter: blur(55px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.arch-hero-top,
+.arch-overview,
+.arch-metrics-grid {
+    position: relative;
+    z-index: 1;
+}
+
+.arch-hero-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.arch-hero-icon {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.arch-hero-headings {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arch-badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.arch-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text-white);
+}
+
+.arch-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.arch-overview {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.75;
+    max-width: 920px;
+}
+
+.arch-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.arch-metric-card {
+    background: rgba(10, 10, 14, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.arch-metric-card:hover {
+    border-color: var(--arch-glow, rgba(255, 255, 255, 0.16));
+    background: rgba(16, 16, 22, 0.72);
+}
+
+.arch-metric-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.arch-metric-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.arch-section-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.arch-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.arch-heading-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.arch-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-left: 4px;
+}
+
+.arch-timeline-rail {
+    position: absolute;
+    left: 25px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), var(--arch-glow, rgba(255, 255, 255, 0.15)), rgba(255, 255, 255, 0.08));
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.arch-timeline-pulse {
+    position: absolute;
+    left: 0;
+    top: -35%;
+    width: 100%;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, var(--arch-accent, #fff), transparent);
+    animation: archPulseFlow 3.8s ease-in-out infinite;
+}
+
+@keyframes archPulseFlow {
+    0% {
+        top: -35%;
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.9;
+    }
+    80% {
+        opacity: 0.9;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.arch-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    z-index: 1;
+}
+
+.arch-timeline-node {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--arch-accent, rgba(255, 255, 255, 0.3));
+    background: rgba(10, 10, 14, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-top: 12px;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.arch-timeline-item:hover .arch-timeline-node {
+    transform: scale(1.06);
+    background: var(--arch-glow, rgba(255, 255, 255, 0.08));
+}
+
+.arch-timeline-card {
+    flex: 1;
+    min-width: 0;
+    background: rgba(10, 10, 14, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.arch-timeline-card:hover {
+    transform: translateX(4px);
+    border-color: var(--arch-glow, rgba(255, 255, 255, 0.2));
+    background: rgba(16, 16, 22, 0.78);
+}
+
+.arch-timeline-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.arch-timeline-detail {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.6;
+}
+
+.arch-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.arch-pillar-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.arch-pillar-card:hover {
+    border-color: var(--arch-glow, rgba(255, 255, 255, 0.2));
+}
+
+.arch-pillar-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.arch-pillar-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.arch-pillar-title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.arch-pillar-desc {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.arch-stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.arch-stack-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.arch-stack-pill:hover {
+    border-color: var(--arch-accent, rgba(255, 255, 255, 0.3));
+    transform: translateY(-2px);
+}
+
+.arch-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 8px;
+}
+
+.arch-cta-primary {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arch-timeline-pulse {
+        animation: none;
+    }
+}
+
+@media (max-width: 992px) {
+    .arch-pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .arch-page {
+        padding-top: 95px;
+    }
+
+    .arch-hero-top {
+        flex-direction: column;
+    }
+
+    .arch-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arch-timeline {
+        padding-left: 0;
+    }
+
+    .arch-timeline-rail {
+        left: 17px;
+    }
+
+    .arch-timeline-item {
+        gap: 12px;
+    }
+
+    .arch-timeline-node {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 0.75rem;
+        margin-top: 14px;
+    }
+
+    .arch-timeline-card {
+        padding: 16px 18px;
     }
 }
